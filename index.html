@@ -1,0 +1,2514 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UML I – Guía Paso a Paso</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- ===== HERO ===== -->
+    <header class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">Ingeniería de Software</div>
+        <h1>UML<span class="accent"> I</span></h1>
+        <p class="hero-sub">
+          Guía paso a paso para dominar el Lenguaje Unificado de Modelado
+        </p>
+        <div class="hero-pills">
+          <span>7 Módulos</span>
+          <span>Ejemplos interactivos</span>
+          <span>Plantillas incluidas</span>
+        </div>
+        <a href="#modulos" class="btn-hero">Comenzar ahora ↓</a>
+      </div>
+      <div class="hero-diagram" aria-hidden="true">
+        <svg viewBox="0 0 340 260" xmlns="http://www.w3.org/2000/svg">
+          <!-- Actor -->
+          <circle
+            cx="50"
+            cy="50"
+            r="14"
+            fill="none"
+            stroke="#7c3aed"
+            stroke-width="2.5"
+          />
+          <line
+            x1="50"
+            y1="64"
+            x2="50"
+            y2="105"
+            stroke="#7c3aed"
+            stroke-width="2.5"
+          />
+          <line
+            x1="30"
+            y1="80"
+            x2="70"
+            y2="80"
+            stroke="#7c3aed"
+            stroke-width="2.5"
+          />
+          <line
+            x1="50"
+            y1="105"
+            x2="30"
+            y2="130"
+            stroke="#7c3aed"
+            stroke-width="2.5"
+          />
+          <line
+            x1="50"
+            y1="105"
+            x2="70"
+            y2="130"
+            stroke="#7c3aed"
+            stroke-width="2.5"
+          />
+          <text
+            x="50"
+            y="148"
+            text-anchor="middle"
+            fill="#7c3aed"
+            font-size="11"
+            font-family="sans-serif"
+          >
+            Usuario
+          </text>
+          <!-- System boundary -->
+          <rect
+            x="100"
+            y="20"
+            width="230"
+            height="200"
+            rx="10"
+            fill="none"
+            stroke="#6366f1"
+            stroke-width="2"
+            stroke-dasharray="6 3"
+          />
+          <text
+            x="215"
+            y="14"
+            text-anchor="middle"
+            fill="#6366f1"
+            font-size="11"
+            font-family="sans-serif"
+          >
+            Sistema
+          </text>
+          <!-- Use cases -->
+          <ellipse
+            cx="185"
+            cy="70"
+            rx="60"
+            ry="26"
+            fill="#ede9fe"
+            stroke="#7c3aed"
+            stroke-width="2"
+          />
+          <text
+            x="185"
+            y="74"
+            text-anchor="middle"
+            fill="#4c1d95"
+            font-size="11"
+            font-family="sans-serif"
+          >
+            Crear Usuario
+          </text>
+          <ellipse
+            cx="285"
+            cy="70"
+            rx="50"
+            ry="26"
+            fill="#ede9fe"
+            stroke="#7c3aed"
+            stroke-width="2"
+          />
+          <text
+            x="285"
+            y="74"
+            text-anchor="middle"
+            fill="#4c1d95"
+            font-size="11"
+            font-family="sans-serif"
+          >
+            Login
+          </text>
+          <ellipse
+            cx="185"
+            cy="150"
+            rx="60"
+            ry="26"
+            fill="#ede9fe"
+            stroke="#7c3aed"
+            stroke-width="2"
+          />
+          <text
+            x="185"
+            y="154"
+            text-anchor="middle"
+            fill="#4c1d95"
+            font-size="11"
+            font-family="sans-serif"
+          >
+            Ver Perfil
+          </text>
+          <ellipse
+            cx="285"
+            cy="150"
+            rx="50"
+            ry="26"
+            fill="#ede9fe"
+            stroke="#7c3aed"
+            stroke-width="2"
+          />
+          <text
+            x="285"
+            y="154"
+            text-anchor="middle"
+            fill="#4c1d95"
+            font-size="11"
+            font-family="sans-serif"
+          >
+            Logout
+          </text>
+          <!-- Arrows -->
+          <line
+            x1="70"
+            y1="80"
+            x2="122"
+            y2="70"
+            stroke="#a78bfa"
+            stroke-width="1.8"
+            marker-end="url(#arr)"
+          />
+          <line
+            x1="70"
+            y1="85"
+            x2="232"
+            y2="70"
+            stroke="#a78bfa"
+            stroke-width="1.8"
+            marker-end="url(#arr)"
+          />
+          <line
+            x1="70"
+            y1="90"
+            x2="122"
+            y2="150"
+            stroke="#a78bfa"
+            stroke-width="1.8"
+            marker-end="url(#arr)"
+          />
+          <line
+            x1="70"
+            y1="95"
+            x2="232"
+            y2="150"
+            stroke="#a78bfa"
+            stroke-width="1.8"
+            marker-end="url(#arr)"
+          />
+          <!-- include -->
+          <line
+            x1="185"
+            y1="96"
+            x2="185"
+            y2="124"
+            stroke="#6366f1"
+            stroke-width="1.5"
+            stroke-dasharray="5 3"
+            marker-end="url(#arr2)"
+          />
+          <text
+            x="190"
+            y="114"
+            fill="#6366f1"
+            font-size="9"
+            font-family="sans-serif"
+          >
+            «include»
+          </text>
+          <defs>
+            <marker
+              id="arr"
+              markerWidth="8"
+              markerHeight="8"
+              refX="6"
+              refY="3"
+              orient="auto"
+            >
+              <path d="M0,0 L0,6 L8,3 z" fill="#a78bfa" />
+            </marker>
+            <marker
+              id="arr2"
+              markerWidth="8"
+              markerHeight="8"
+              refX="6"
+              refY="3"
+              orient="auto"
+            >
+              <path d="M0,0 L0,6 L8,3 z" fill="#6366f1" />
+            </marker>
+          </defs>
+        </svg>
+      </div>
+    </header>
+
+    <!-- ===== PROGRESS / NAV ===== -->
+    <nav class="progress-nav" id="modulos">
+      <div class="progress-track">
+        <button class="nav-step active" data-section="s1">
+          <span class="step-num">1</span>
+          <span class="step-label">Intro UML</span>
+        </button>
+        <button class="nav-step" data-section="s2">
+          <span class="step-num">2</span>
+          <span class="step-label">Requisitos</span>
+        </button>
+        <button class="nav-step" data-section="s3">
+          <span class="step-num">3</span>
+          <span class="step-label">Casos de Uso</span>
+        </button>
+        <button class="nav-step" data-section="s4">
+          <span class="step-num">4</span>
+          <span class="step-label">Plantillas</span>
+        </button>
+        <button class="nav-step" data-section="s5">
+          <span class="step-num">5</span>
+          <span class="step-label">Actividades</span>
+        </button>
+        <button class="nav-step" data-section="s6">
+          <span class="step-num">6</span>
+          <span class="step-label">Dominio</span>
+        </button>
+        <button class="nav-step" data-section="s7">
+          <span class="step-num">7</span>
+          <span class="step-label">Documentación</span>
+        </button>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </nav>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="content">
+      <!-- ======= MÓDULO 1 ======= -->
+      <section class="module active" id="s1">
+        <div class="module-header">
+          <div class="mod-icon">📐</div>
+          <div>
+            <span class="mod-tag">Módulo 1</span>
+            <h2>Introducción al UML</h2>
+          </div>
+        </div>
+
+        <div class="card-grid">
+          <div class="card">
+            <h3>¿Qué es UML?</h3>
+            <p>
+              <strong>UML</strong> (Unified Modeling Language) es un
+              <em>lenguaje visual estándar</em> usado para especificar,
+              visualizar, construir y documentar los artefactos de un sistema de
+              software. Fue adoptado por el Object Management Group (OMG) en
+              1997.
+            </p>
+            <div class="tip">
+              💡 UML no es una metodología de desarrollo; es un lenguaje de
+              modelado independiente del proceso.
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Importancia del modelado</h3>
+            <ul class="check-list">
+              <li>
+                Comunica ideas entre analistas, desarrolladores y clientes.
+              </li>
+              <li>Detecta errores de diseño antes de codificar.</li>
+              <li>Sirve como documentación viva del sistema.</li>
+              <li>Facilita el mantenimiento y la escalabilidad.</li>
+              <li>Reduce costos al encontrar problemas temprano.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="sub-title">Tipos de diagramas UML</h3>
+        <div class="diagram-type-grid">
+          <div class="dtype structural">
+            <h4>Diagramas Estructurales</h4>
+            <ul>
+              <li>Clases</li>
+              <li>Objetos</li>
+              <li>Componentes</li>
+              <li>Despliegue</li>
+              <li>Paquetes</li>
+            </ul>
+          </div>
+          <div class="dtype behavioral">
+            <h4>Diagramas de Comportamiento</h4>
+            <ul>
+              <li>Casos de Uso</li>
+              <li>Actividades</li>
+              <li>Estados</li>
+              <li>Secuencia</li>
+              <li>Comunicación</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="sub-title">Herramientas de modelado</h3>
+        <div class="tools-row">
+          <a
+            class="tool-card"
+            href="https://staruml.io"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="tool-icon">🖥️</div>
+            <strong>StarUML</strong>
+            <p>Ligero, multiplataforma, ideal para estudiantes.</p>
+            <span class="tool-link-hint">Visitar sitio →</span>
+          </a>
+          <a
+            class="tool-card"
+            href="https://www.diagrams.net"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="tool-icon">☁️</div>
+            <strong>draw.io / diagrams.net</strong>
+            <p>Online, gratuito, colaborativo en tiempo real.</p>
+            <span class="tool-link-hint">Visitar sitio →</span>
+          </a>
+          <a
+            class="tool-card"
+            href="https://www.lucidchart.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="tool-icon">🔷</div>
+            <strong>Lucidchart</strong>
+            <p>Plataforma profesional con plantillas UML.</p>
+            <span class="tool-link-hint">Visitar sitio →</span>
+          </a>
+          <a
+            class="tool-card"
+            href="https://plantuml.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="tool-icon">⚡</div>
+            <strong>PlantUML</strong>
+            <p>Diagramas desde texto plano, integración con IDEs.</p>
+            <span class="tool-link-hint">Visitar sitio →</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ======= MÓDULO 2 ======= -->
+      <section class="module" id="s2">
+        <div class="module-header">
+          <div class="mod-icon">📋</div>
+          <div>
+            <span class="mod-tag">Módulo 2</span>
+            <h2>Interpretación de Requisitos del Software</h2>
+          </div>
+        </div>
+
+        <div class="card-grid">
+          <div class="card highlight-blue">
+            <h3>Requisitos Funcionales</h3>
+            <p>
+              Describen <strong>qué debe hacer</strong> el sistema:
+              comportamientos, funciones y servicios.
+            </p>
+            <div class="example-box">
+              <strong>Ejemplo:</strong> "El sistema debe permitir al usuario
+              registrarse con correo y contraseña."
+            </div>
+            <ul class="check-list">
+              <li>Se expresan con verbos de acción</li>
+              <li>Son verificables y medibles</li>
+              <li>Se documentan como Casos de Uso</li>
+            </ul>
+          </div>
+          <div class="card highlight-green">
+            <h3>Requisitos No Funcionales</h3>
+            <p>
+              Describen <strong>cómo debe comportarse</strong> el sistema:
+              calidad, restricciones y atributos.
+            </p>
+            <div class="example-box">
+              <strong>Ejemplo:</strong> "El sistema debe responder en menos de 2
+              segundos bajo carga de 1000 usuarios."
+            </div>
+            <ul class="check-list">
+              <li>Rendimiento y escalabilidad</li>
+              <li>Seguridad y disponibilidad</li>
+              <li>Usabilidad y portabilidad</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="sub-title">Técnicas de Levantamiento de Información</h3>
+        <div class="technique-grid">
+          <div class="technique-card">
+            <div class="tech-num">01</div>
+            <h4>Entrevistas</h4>
+            <p>
+              Conversaciones directas con stakeholders para conocer sus
+              necesidades y expectativas del sistema.
+            </p>
+          </div>
+          <div class="technique-card">
+            <div class="tech-num">02</div>
+            <h4>Encuestas</h4>
+            <p>
+              Cuestionarios estructurados para recopilar información de
+              múltiples usuarios de forma eficiente.
+            </p>
+          </div>
+          <div class="technique-card">
+            <div class="tech-num">03</div>
+            <h4>Observación</h4>
+            <p>
+              Análisis del proceso actual en el lugar de trabajo para
+              identificar flujos reales de trabajo.
+            </p>
+          </div>
+          <div class="technique-card">
+            <div class="tech-num">04</div>
+            <h4>Análisis de Documentos</h4>
+            <p>
+              Revisión de manuales, formularios y registros existentes para
+              extraer requisitos implícitos.
+            </p>
+          </div>
+          <div class="technique-card">
+            <div class="tech-num">05</div>
+            <h4>Talleres JAD</h4>
+            <p>
+              Sesiones colaborativas entre usuarios y desarrolladores para
+              definir requisitos en conjunto.
+            </p>
+          </div>
+          <div class="technique-card">
+            <div class="tech-num">06</div>
+            <h4>Prototipado</h4>
+            <p>
+              Creación de maquetas del sistema para validar requisitos con los
+              usuarios antes de desarrollar.
+            </p>
+          </div>
+        </div>
+
+        <h3 class="sub-title">Identificación de Actores y Procesos</h3>
+        <div class="actor-process-table">
+          <div class="ap-col">
+            <h4>👤 Actores</h4>
+            <p>
+              Entidades externas que interactúan con el sistema. Pueden ser:
+            </p>
+            <ul>
+              <li>
+                <strong>Personas:</strong> usuario, administrador, cliente
+              </li>
+              <li>
+                <strong>Sistemas externos:</strong> API de pagos, servidor de
+                email
+              </li>
+              <li><strong>Tiempo:</strong> procesos programados (cron jobs)</li>
+            </ul>
+            <div class="tip">
+              🔍 Pregunta: ¿Quién usa el sistema? ¿Quién recibe resultados?
+            </div>
+          </div>
+          <div class="ap-col">
+            <h4>⚙️ Procesos</h4>
+            <p>
+              Funcionalidades o servicios que el sistema ofrece a sus actores:
+            </p>
+            <ul>
+              <li>Corresponden a verbos en infinitivo</li>
+              <li>Son independientes y completos</li>
+              <li>Aportan valor observable al actor</li>
+            </ul>
+            <div class="tip">
+              🔍 Pregunta: ¿Qué hace el sistema para cada actor?
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= MÓDULO 3 ======= -->
+      <section class="module" id="s3">
+        <div class="module-header">
+          <div class="mod-icon">🔵</div>
+          <div>
+            <span class="mod-tag">Módulo 3</span>
+            <h2>Diagramas de Casos de Uso</h2>
+          </div>
+        </div>
+
+        <div class="card-grid">
+          <div class="card">
+            <h3>Elementos Principales</h3>
+            <div class="notation-grid">
+              <div class="notation-item">
+                <svg width="50" height="80" viewBox="0 0 50 80">
+                  <circle
+                    cx="25"
+                    cy="15"
+                    r="10"
+                    fill="none"
+                    stroke="#7c3aed"
+                    stroke-width="2"
+                  />
+                  <line
+                    x1="25"
+                    y1="25"
+                    x2="25"
+                    y2="55"
+                    stroke="#7c3aed"
+                    stroke-width="2"
+                  />
+                  <line
+                    x1="10"
+                    y1="38"
+                    x2="40"
+                    y2="38"
+                    stroke="#7c3aed"
+                    stroke-width="2"
+                  />
+                  <line
+                    x1="25"
+                    y1="55"
+                    x2="10"
+                    y2="75"
+                    stroke="#7c3aed"
+                    stroke-width="2"
+                  />
+                  <line
+                    x1="25"
+                    y1="55"
+                    x2="40"
+                    y2="75"
+                    stroke="#7c3aed"
+                    stroke-width="2"
+                  />
+                </svg>
+                <span>Actor</span>
+              </div>
+              <div class="notation-item">
+                <svg width="100" height="50" viewBox="0 0 100 50">
+                  <ellipse
+                    cx="50"
+                    cy="25"
+                    rx="45"
+                    ry="20"
+                    fill="#ede9fe"
+                    stroke="#7c3aed"
+                    stroke-width="2"
+                  />
+                  <text
+                    x="50"
+                    y="29"
+                    text-anchor="middle"
+                    fill="#4c1d95"
+                    font-size="11"
+                    font-family="sans-serif"
+                  >
+                    Caso de Uso
+                  </text>
+                </svg>
+                <span>Caso de Uso</span>
+              </div>
+              <div class="notation-item">
+                <svg width="100" height="60" viewBox="0 0 100 60">
+                  <rect
+                    x="5"
+                    y="5"
+                    width="90"
+                    height="50"
+                    rx="5"
+                    fill="none"
+                    stroke="#6366f1"
+                    stroke-width="2"
+                    stroke-dasharray="6 3"
+                  />
+                  <text
+                    x="50"
+                    y="34"
+                    text-anchor="middle"
+                    fill="#6366f1"
+                    font-size="10"
+                    font-family="sans-serif"
+                  >
+                    «Sistema»
+                  </text>
+                </svg>
+                <span>Límite del sistema</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Relaciones UML</h3>
+            <div class="relation-list">
+              <div class="relation-item">
+                <div class="rel-line assoc"></div>
+                <div>
+                  <strong>Asociación</strong>
+                  <p>Vínculo entre actor y caso de uso. Línea sólida.</p>
+                </div>
+              </div>
+              <div class="relation-item">
+                <div class="rel-line include"></div>
+                <div>
+                  <strong>«include»</strong>
+                  <p>
+                    El caso de uso base siempre incluye al incluido. Flecha
+                    punteada.
+                  </p>
+                </div>
+              </div>
+              <div class="relation-item">
+                <div class="rel-line extend"></div>
+                <div>
+                  <strong>«extend»</strong>
+                  <p>Extensión opcional. Se activa bajo cierta condición.</p>
+                </div>
+              </div>
+              <div class="relation-item">
+                <div class="rel-line general"></div>
+                <div>
+                  <strong>Generalización</strong>
+                  <p>
+                    Herencia entre actores o casos de uso. Flecha con triángulo.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sub-title">Diagrama de Ejemplo – Gestión de Usuarios</h3>
+        <div class="diagram-showcase">
+          <svg
+            viewBox="0 0 600 320"
+            xmlns="http://www.w3.org/2000/svg"
+            class="full-diagram"
+          >
+            <defs>
+              <marker
+                id="a1"
+                markerWidth="10"
+                markerHeight="10"
+                refX="8"
+                refY="3"
+                orient="auto"
+              >
+                <path d="M0,0 L0,6 L9,3 z" fill="#7c3aed" />
+              </marker>
+              <marker
+                id="a2"
+                markerWidth="10"
+                markerHeight="10"
+                refX="8"
+                refY="3"
+                orient="auto"
+              >
+                <path d="M0,0 L0,6 L9,3 z" fill="#6366f1" />
+              </marker>
+            </defs>
+
+            <!-- Actors -->
+            <circle
+              cx="55"
+              cy="100"
+              r="16"
+              fill="none"
+              stroke="#7c3aed"
+              stroke-width="2.5"
+            />
+            <line
+              x1="55"
+              y1="116"
+              x2="55"
+              y2="155"
+              stroke="#7c3aed"
+              stroke-width="2.5"
+            />
+            <line
+              x1="35"
+              y1="133"
+              x2="75"
+              y2="133"
+              stroke="#7c3aed"
+              stroke-width="2.5"
+            />
+            <line
+              x1="55"
+              y1="155"
+              x2="35"
+              y2="180"
+              stroke="#7c3aed"
+              stroke-width="2.5"
+            />
+            <line
+              x1="55"
+              y1="155"
+              x2="75"
+              y2="180"
+              stroke="#7c3aed"
+              stroke-width="2.5"
+            />
+            <text
+              x="55"
+              y="198"
+              text-anchor="middle"
+              fill="#4c1d95"
+              font-size="12"
+              font-family="sans-serif"
+            >
+              Usuario
+            </text>
+
+            <circle
+              cx="545"
+              cy="180"
+              r="16"
+              fill="none"
+              stroke="#7c3aed"
+              stroke-width="2.5"
+            />
+            <line
+              x1="545"
+              y1="196"
+              x2="545"
+              y2="235"
+              stroke="#7c3aed"
+              stroke-width="2.5"
+            />
+            <line
+              x1="525"
+              y1="213"
+              x2="565"
+              y2="213"
+              stroke="#7c3aed"
+              stroke-width="2.5"
+            />
+            <line
+              x1="545"
+              y1="235"
+              x2="525"
+              y2="260"
+              stroke="#7c3aed"
+              stroke-width="2.5"
+            />
+            <line
+              x1="545"
+              y1="235"
+              x2="565"
+              y2="260"
+              stroke="#7c3aed"
+              stroke-width="2.5"
+            />
+            <text
+              x="545"
+              y="278"
+              text-anchor="middle"
+              fill="#4c1d95"
+              font-size="12"
+              font-family="sans-serif"
+            >
+              Admin
+            </text>
+
+            <!-- System boundary -->
+            <rect
+              x="110"
+              y="30"
+              width="400"
+              height="260"
+              rx="10"
+              fill="#faf5ff"
+              stroke="#7c3aed"
+              stroke-width="2"
+              stroke-dasharray="8 4"
+            />
+            <text
+              x="310"
+              y="22"
+              text-anchor="middle"
+              fill="#7c3aed"
+              font-size="13"
+              font-family="sans-serif"
+              font-weight="bold"
+            >
+              Sistema de Gestión
+            </text>
+
+            <!-- Use cases -->
+            <ellipse
+              cx="230"
+              cy="90"
+              rx="80"
+              ry="28"
+              fill="white"
+              stroke="#7c3aed"
+              stroke-width="2"
+            />
+            <text
+              x="230"
+              y="94"
+              text-anchor="middle"
+              fill="#4c1d95"
+              font-size="12"
+              font-family="sans-serif"
+            >
+              Crear Usuario
+            </text>
+
+            <ellipse
+              cx="390"
+              cy="90"
+              rx="70"
+              ry="28"
+              fill="white"
+              stroke="#7c3aed"
+              stroke-width="2"
+            />
+            <text
+              x="390"
+              y="94"
+              text-anchor="middle"
+              fill="#4c1d95"
+              font-size="12"
+              font-family="sans-serif"
+            >
+              Iniciar Sesión
+            </text>
+
+            <ellipse
+              cx="230"
+              cy="200"
+              rx="80"
+              ry="28"
+              fill="white"
+              stroke="#7c3aed"
+              stroke-width="2"
+            />
+            <text
+              x="230"
+              y="204"
+              text-anchor="middle"
+              fill="#4c1d95"
+              font-size="12"
+              font-family="sans-serif"
+            >
+              Ver Perfil
+            </text>
+
+            <ellipse
+              cx="390"
+              cy="200"
+              rx="70"
+              ry="28"
+              fill="white"
+              stroke="#7c3aed"
+              stroke-width="2"
+            />
+            <text
+              x="390"
+              y="204"
+              text-anchor="middle"
+              fill="#4c1d95"
+              font-size="12"
+              font-family="sans-serif"
+            >
+              Administrar Usuarios
+            </text>
+
+            <ellipse
+              cx="310"
+              cy="275"
+              rx="75"
+              ry="25"
+              fill="white"
+              stroke="#6366f1"
+              stroke-width="2"
+              stroke-dasharray="5 3"
+            />
+            <text
+              x="310"
+              y="272"
+              text-anchor="middle"
+              fill="#4338ca"
+              font-size="10.5"
+              font-family="sans-serif"
+            >
+              Verificar Credenciales
+            </text>
+            <text
+              x="310"
+              y="285"
+              text-anchor="middle"
+              fill="#4338ca"
+              font-size="10.5"
+              font-family="sans-serif"
+            >
+              «include»
+            </text>
+
+            <!-- Associations -->
+            <line
+              x1="75"
+              y1="115"
+              x2="148"
+              y2="90"
+              stroke="#7c3aed"
+              stroke-width="1.8"
+            />
+            <line
+              x1="75"
+              y1="130"
+              x2="318"
+              y2="90"
+              stroke="#7c3aed"
+              stroke-width="1.8"
+            />
+            <line
+              x1="75"
+              y1="145"
+              x2="148"
+              y2="200"
+              stroke="#7c3aed"
+              stroke-width="1.8"
+            />
+            <line
+              x1="525"
+              y1="185"
+              x2="462"
+              y2="200"
+              stroke="#7c3aed"
+              stroke-width="1.8"
+            />
+
+            <!-- Include: Iniciar Sesión -> Verificar -->
+            <line
+              x1="390"
+              y1="118"
+              x2="340"
+              y2="250"
+              stroke="#6366f1"
+              stroke-width="1.5"
+              stroke-dasharray="6 3"
+              marker-end="url(#a2)"
+            />
+            <text
+              x="378"
+              y="188"
+              fill="#6366f1"
+              font-size="10"
+              font-family="sans-serif"
+            >
+              «include»
+            </text>
+          </svg>
+        </div>
+
+        <h3 class="sub-title">Buenas Prácticas UML</h3>
+        <div class="best-practices">
+          <div class="bp-item good">
+            ✅ Nombrar casos de uso con verbo en infinitivo: "Registrar Usuario"
+          </div>
+          <div class="bp-item good">
+            ✅ Un caso de uso representa un objetivo completo del actor
+          </div>
+          <div class="bp-item good">
+            ✅ Usar «include» solo cuando la funcionalidad se reutiliza
+          </div>
+          <div class="bp-item bad">
+            ❌ No incluir detalles técnicos de implementación
+          </div>
+          <div class="bp-item bad">
+            ❌ No modelar pasos internos del sistema como casos de uso
+          </div>
+          <div class="bp-item bad">
+            ❌ No abusar de «extend»; úsalo solo para flujos opcionales reales
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= MÓDULO 4 ======= -->
+      <section class="module" id="s4">
+        <div class="module-header">
+          <div class="mod-icon">📄</div>
+          <div>
+            <span class="mod-tag">Módulo 4</span>
+            <h2>Plantillas Extendidas de Casos de Uso</h2>
+          </div>
+        </div>
+
+        <p class="intro-text">
+          La plantilla extendida documenta en detalle cada caso de uso,
+          describiendo el flujo completo de interacción entre el actor y el
+          sistema.
+        </p>
+
+        <div class="template-container">
+          <div class="template-tabs">
+            <button class="tab-btn active" data-tab="t-estructura">
+              Estructura
+            </button>
+            <button class="tab-btn" data-tab="t-ejemplo">
+              Ejemplo: CU-001
+            </button>
+          </div>
+
+          <div class="tab-content active" id="t-estructura">
+            <table class="cu-table">
+              <thead>
+                <tr>
+                  <th>Campo</th>
+                  <th>Descripción</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="field-name">Módulo</td>
+                  <td>Agrupación funcional a la que pertenece el CU</td>
+                </tr>
+                <tr>
+                  <td class="field-name">SubMódulo</td>
+                  <td>Subdivisión del módulo principal</td>
+                </tr>
+                <tr>
+                  <td class="field-name">Nombre</td>
+                  <td>
+                    Nombre descriptivo del caso de uso (verbo + sustantivo)
+                  </td>
+                </tr>
+                <tr>
+                  <td class="field-name">ID</td>
+                  <td>Identificador único, ej. CU-001</td>
+                </tr>
+                <tr>
+                  <td class="field-name">Precondición</td>
+                  <td>Estado del sistema antes de ejecutar el CU</td>
+                </tr>
+                <tr>
+                  <td class="field-name">Objetivo</td>
+                  <td>Qué quiere lograr el actor con este caso de uso</td>
+                </tr>
+                <tr>
+                  <td class="field-name">Secuencia Normal</td>
+                  <td>Pasos del flujo principal (escenario de éxito)</td>
+                </tr>
+                <tr>
+                  <td class="field-name">Postcondición</td>
+                  <td>Estado del sistema después de ejecutar el CU</td>
+                </tr>
+                <tr>
+                  <td class="field-name">Excepciones</td>
+                  <td>Flujos alternos ante errores o condiciones especiales</td>
+                </tr>
+                <tr>
+                  <td class="field-name">Observaciones</td>
+                  <td>Notas adicionales, reglas de negocio, restricciones</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="tab-content" id="t-ejemplo">
+            <table class="cu-table cu-example">
+              <tbody>
+                <tr>
+                  <td class="field-name">Módulo</td>
+                  <td>Gestión de Usuarios</td>
+                </tr>
+                <tr>
+                  <td class="field-name">SubMódulo</td>
+                  <td>Gestión de Autenticación</td>
+                </tr>
+                <tr>
+                  <td class="field-name">Nombre</td>
+                  <td>Crear Usuario</td>
+                </tr>
+                <tr>
+                  <td class="field-name">ID</td>
+                  <td>CU-001</td>
+                </tr>
+                <tr>
+                  <td class="field-name">Precondición</td>
+                  <td>No tener cuenta / No estar en la base de datos</td>
+                </tr>
+                <tr>
+                  <td class="field-name">Objetivo</td>
+                  <td>
+                    Registrar un nuevo usuario en el sistema mediante el
+                    diligenciamiento de un formulario digital, almacenando su
+                    información y permitiéndole el acceso a los servicios de la
+                    plataforma.
+                  </td>
+                </tr>
+                <tr>
+                  <td class="field-name">Secuencia Normal</td>
+                  <td>
+                    <table class="inner-table">
+                      <thead>
+                        <tr>
+                          <th>Paso</th>
+                          <th>Acción</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>1</td>
+                          <td>Ingresar nombre</td>
+                        </tr>
+                        <tr>
+                          <td>2</td>
+                          <td>Ingresar apellido</td>
+                        </tr>
+                        <tr>
+                          <td>3</td>
+                          <td>Ingresar la fecha de nacimiento</td>
+                        </tr>
+                        <tr>
+                          <td>4</td>
+                          <td>Seleccionar el género</td>
+                        </tr>
+                        <tr>
+                          <td>5</td>
+                          <td>Seleccionar la opción de correo</td>
+                        </tr>
+                        <tr>
+                          <td>6</td>
+                          <td>Ingresar la contraseña</td>
+                        </tr>
+                        <tr>
+                          <td>7</td>
+                          <td>Confirmar la contraseña</td>
+                        </tr>
+                        <tr>
+                          <td>8</td>
+                          <td>Ingresar número celular para verificar código</td>
+                        </tr>
+                        <tr>
+                          <td>9</td>
+                          <td>Cuenta creada con éxito ✅</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="field-name">Postcondición</td>
+                  <td>Usuario creado en el sistema o Base de datos</td>
+                </tr>
+                <tr>
+                  <td class="field-name">Excepciones</td>
+                  <td>
+                    <table class="inner-table exception-table">
+                      <thead>
+                        <tr>
+                          <th>Paso</th>
+                          <th>Excepción</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>3</td>
+                          <td>Si es menor de edad</td>
+                        </tr>
+                        <tr>
+                          <td>3.1</td>
+                          <td>Pedir permiso del padre / tutor</td>
+                        </tr>
+                        <tr>
+                          <td>4</td>
+                          <td>Género personalizado seleccionado</td>
+                        </tr>
+                        <tr>
+                          <td>4.1</td>
+                          <td>Seleccionar opción de sexo biológico</td>
+                        </tr>
+                        <tr>
+                          <td>4.2</td>
+                          <td>Seleccionar cómo te identifica el sistema</td>
+                        </tr>
+                        <tr>
+                          <td>5</td>
+                          <td>Personalizar correo electrónico</td>
+                        </tr>
+                        <tr>
+                          <td>5.1</td>
+                          <td>Escribir correo – solicitar permiso del padre</td>
+                        </tr>
+                        <tr>
+                          <td>6</td>
+                          <td>Contraseña muy insegura</td>
+                        </tr>
+                        <tr>
+                          <td>6.1</td>
+                          <td>
+                            Ingresar una contraseña más segura (mínimo 8
+                            caracteres, mayúscula, número, símbolo)
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>7</td>
+                          <td>Contraseña incorrecta (no coincide)</td>
+                        </tr>
+                        <tr>
+                          <td>7.1</td>
+                          <td>Volver a escribirla</td>
+                        </tr>
+                        <tr>
+                          <td>8</td>
+                          <td>Este número de teléfono ya ha sido utilizado</td>
+                        </tr>
+                        <tr>
+                          <td>8.1</td>
+                          <td>Cambiar número de teléfono</td>
+                        </tr>
+                        <tr>
+                          <td>9</td>
+                          <td>Error: no hay conexión con internet</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="field-name">Observaciones</td>
+                  <td>
+                    Verificar que el número celular sea válido antes de enviar
+                    el código de verificación. Aplicar políticas de seguridad en
+                    contraseñas.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3 class="sub-title">Claves para redactar un buen Caso de Uso</h3>
+        <div class="key-grid">
+          <div class="key-card">
+            <span class="key-icon">🎯</span>
+            <h4>Objetivo claro</h4>
+            <p>
+              El objetivo debe responder: ¿Qué quiere lograr el actor? ¿Para qué
+              lo hace?
+            </p>
+          </div>
+          <div class="key-card">
+            <span class="key-icon">🔢</span>
+            <h4>Pasos numerados</h4>
+            <p>
+              Cada paso debe ser una sola acción atómica y clara. Utiliza
+              subpasos (3.1, 3.2) para excepciones.
+            </p>
+          </div>
+          <div class="key-card">
+            <span class="key-icon">⚠️</span>
+            <h4>Excepciones completas</h4>
+            <p>
+              Documenta TODOS los caminos alternativos que el sistema debe
+              manejar.
+            </p>
+          </div>
+          <div class="key-card">
+            <span class="key-icon">✅</span>
+            <h4>Postcondición verificable</h4>
+            <p>
+              Debe describir el estado final del sistema de forma objetiva y
+              comprobable.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======= MÓDULO 5 ======= -->
+      <section class="module" id="s5">
+        <div class="module-header">
+          <div class="mod-icon">🔀</div>
+          <div>
+            <span class="mod-tag">Módulo 5</span>
+            <h2>Diagramas de Actividades</h2>
+          </div>
+        </div>
+
+        <p class="intro-text">
+          Los diagramas de actividades modelan el flujo de control y datos
+          dentro de un proceso, mostrando la secuencia de acciones, decisiones y
+          actividades paralelas.
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <h3>Elementos del Diagrama</h3>
+            <div class="notation-grid-v">
+              <div class="notation-row">
+                <svg width="36" height="36">
+                  <circle cx="18" cy="18" r="14" fill="#1e1b4b" />
+                </svg>
+                <span
+                  ><strong>Inicio:</strong> Nodo inicial de actividad (círculo
+                  negro sólido)</span
+                >
+              </div>
+              <div class="notation-row">
+                <svg width="36" height="36">
+                  <circle
+                    cx="18"
+                    cy="18"
+                    r="14"
+                    fill="none"
+                    stroke="#1e1b4b"
+                    stroke-width="3"
+                  />
+                  <circle cx="18" cy="18" r="9" fill="#1e1b4b" />
+                </svg>
+                <span
+                  ><strong>Fin:</strong> Nodo final de flujo (círculo con borde
+                  doble)</span
+                >
+              </div>
+              <div class="notation-row">
+                <svg width="80" height="36">
+                  <rect
+                    x="4"
+                    y="8"
+                    width="72"
+                    height="22"
+                    rx="11"
+                    fill="#ede9fe"
+                    stroke="#7c3aed"
+                    stroke-width="2"
+                  />
+                  <text
+                    x="40"
+                    y="23"
+                    text-anchor="middle"
+                    fill="#4c1d95"
+                    font-size="10"
+                    font-family="sans-serif"
+                  >
+                    Acción
+                  </text>
+                </svg>
+                <span
+                  ><strong>Acción:</strong> Rectángulo con esquinas
+                  redondeadas</span
+                >
+              </div>
+              <div class="notation-row">
+                <svg width="36" height="36">
+                  <polygon
+                    points="18,4 32,18 18,32 4,18"
+                    fill="#fef3c7"
+                    stroke="#d97706"
+                    stroke-width="2"
+                  />
+                </svg>
+                <span
+                  ><strong>Decisión:</strong> Rombo – bifurcación
+                  condicional</span
+                >
+              </div>
+              <div class="notation-row">
+                <svg width="60" height="16">
+                  <rect
+                    x="0"
+                    y="5"
+                    width="60"
+                    height="6"
+                    rx="2"
+                    fill="#4c1d95"
+                  />
+                </svg>
+                <span
+                  ><strong>Fork/Join:</strong> Barra gruesa para
+                  paralelismo</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Swimlanes (Carriles)</h3>
+            <p>
+              Los swimlanes dividen el diagrama en carriles verticales u
+              horizontales para mostrar <strong>quién es responsable</strong> de
+              cada actividad.
+            </p>
+            <div class="swimlane-demo">
+              <div class="lane">
+                <div class="lane-header">Usuario</div>
+                <div class="lane-actions">
+                  <div class="lane-action">Ingresa datos</div>
+                  <div class="lane-action">Confirma registro</div>
+                </div>
+              </div>
+              <div class="lane">
+                <div class="lane-header">Sistema</div>
+                <div class="lane-actions">
+                  <div class="lane-action">Valida datos</div>
+                  <div class="lane-action">Guarda en BD</div>
+                  <div class="lane-action">Envía email</div>
+                </div>
+              </div>
+              <div class="lane">
+                <div class="lane-header">BD</div>
+                <div class="lane-actions">
+                  <div class="lane-action">Almacena registro</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sub-title">Flujo de Proceso – Registro de Usuario</h3>
+        <div class="activity-diagram">
+          <svg
+            viewBox="0 0 520 600"
+            xmlns="http://www.w3.org/2000/svg"
+            class="act-svg"
+          >
+            <defs>
+              <marker
+                id="actArr"
+                markerWidth="10"
+                markerHeight="10"
+                refX="8"
+                refY="3"
+                orient="auto"
+              >
+                <path d="M0,0 L0,6 L9,3 z" fill="#7c3aed" />
+              </marker>
+            </defs>
+            <!-- Start -->
+            <circle cx="260" cy="30" r="14" fill="#1e1b4b" />
+            <line
+              x1="260"
+              y1="44"
+              x2="260"
+              y2="68"
+              stroke="#7c3aed"
+              stroke-width="2"
+              marker-end="url(#actArr)"
+            />
+
+            <!-- Action 1 -->
+            <rect
+              x="180"
+              y="70"
+              width="160"
+              height="36"
+              rx="18"
+              fill="#ede9fe"
+              stroke="#7c3aed"
+              stroke-width="2"
+            />
+            <text
+              x="260"
+              y="92"
+              text-anchor="middle"
+              fill="#4c1d95"
+              font-size="12"
+              font-family="sans-serif"
+            >
+              Ingresar datos
+            </text>
+            <line
+              x1="260"
+              y1="106"
+              x2="260"
+              y2="128"
+              stroke="#7c3aed"
+              stroke-width="2"
+              marker-end="url(#actArr)"
+            />
+
+            <!-- Decision 1 -->
+            <polygon
+              points="260,130 310,160 260,190 210,160"
+              fill="#fef3c7"
+              stroke="#d97706"
+              stroke-width="2"
+            />
+            <text
+              x="260"
+              y="164"
+              text-anchor="middle"
+              fill="#92400e"
+              font-size="11"
+              font-family="sans-serif"
+            >
+              ¿Válidos?
+            </text>
+            <line
+              x1="260"
+              y1="190"
+              x2="260"
+              y2="218"
+              stroke="#7c3aed"
+              stroke-width="2"
+              marker-end="url(#actArr)"
+            />
+            <!-- No branch -->
+            <line
+              x1="210"
+              y1="160"
+              x2="120"
+              y2="160"
+              stroke="#ef4444"
+              stroke-width="2"
+              marker-end="url(#actArr)"
+            />
+            <text
+              x="160"
+              y="150"
+              fill="#ef4444"
+              font-size="10"
+              font-family="sans-serif"
+            >
+              No
+            </text>
+            <rect
+              x="30"
+              y="143"
+              width="90"
+              height="32"
+              rx="16"
+              fill="#fee2e2"
+              stroke="#ef4444"
+              stroke-width="2"
+            />
+            <text
+              x="75"
+              y="163"
+              text-anchor="middle"
+              fill="#991b1b"
+              font-size="11"
+              font-family="sans-serif"
+            >
+              Mostrar error
+            </text>
+            <line
+              x1="75"
+              y1="175"
+              x2="75"
+              y2="205"
+              stroke="#ef4444"
+              stroke-width="2"
+            />
+            <line
+              x1="75"
+              y1="205"
+              x2="180"
+              y2="205"
+              stroke="#ef4444"
+              stroke-width="2"
+              marker-end="url(#actArr)"
+            />
+            <text
+              x="245"
+              y="153"
+              fill="#16a34a"
+              font-size="10"
+              font-family="sans-serif"
+            >
+              Sí
+            </text>
+
+            <!-- Action 2 -->
+            <rect
+              x="170"
+              y="220"
+              width="180"
+              height="36"
+              rx="18"
+              fill="#ede9fe"
+              stroke="#7c3aed"
+              stroke-width="2"
+            />
+            <text
+              x="260"
+              y="242"
+              text-anchor="middle"
+              fill="#4c1d95"
+              font-size="12"
+              font-family="sans-serif"
+            >
+              Verificar contraseña
+            </text>
+            <line
+              x1="260"
+              y1="256"
+              x2="260"
+              y2="278"
+              stroke="#7c3aed"
+              stroke-width="2"
+              marker-end="url(#actArr)"
+            />
+
+            <!-- Fork -->
+            <rect
+              x="180"
+              y="280"
+              width="160"
+              height="8"
+              rx="4"
+              fill="#4c1d95"
+            />
+            <line
+              x1="200"
+              y1="288"
+              x2="180"
+              y2="318"
+              stroke="#7c3aed"
+              stroke-width="2"
+              marker-end="url(#actArr)"
+            />
+            <line
+              x1="320"
+              y1="288"
+              x2="340"
+              y2="318"
+              stroke="#7c3aed"
+              stroke-width="2"
+              marker-end="url(#actArr)"
+            />
+
+            <!-- Parallel actions -->
+            <rect
+              x="100"
+              y="320"
+              width="140"
+              height="36"
+              rx="18"
+              fill="#d1fae5"
+              stroke="#059669"
+              stroke-width="2"
+            />
+            <text
+              x="170"
+              y="342"
+              text-anchor="middle"
+              fill="#064e3b"
+              font-size="11"
+              font-family="sans-serif"
+            >
+              Guardar en BD
+            </text>
+            <rect
+              x="270"
+              y="320"
+              width="140"
+              height="36"
+              rx="18"
+              fill="#d1fae5"
+              stroke="#059669"
+              stroke-width="2"
+            />
+            <text
+              x="340"
+              y="342"
+              text-anchor="middle"
+              fill="#064e3b"
+              font-size="11"
+              font-family="sans-serif"
+            >
+              Enviar email
+            </text>
+
+            <!-- Join -->
+            <line
+              x1="170"
+              y1="356"
+              x2="200"
+              y2="388"
+              stroke="#7c3aed"
+              stroke-width="2"
+              marker-end="url(#actArr)"
+            />
+            <line
+              x1="340"
+              y1="356"
+              x2="320"
+              y2="388"
+              stroke="#7c3aed"
+              stroke-width="2"
+              marker-end="url(#actArr)"
+            />
+            <rect
+              x="180"
+              y="390"
+              width="160"
+              height="8"
+              rx="4"
+              fill="#4c1d95"
+            />
+            <line
+              x1="260"
+              y1="398"
+              x2="260"
+              y2="420"
+              stroke="#7c3aed"
+              stroke-width="2"
+              marker-end="url(#actArr)"
+            />
+
+            <!-- Final action -->
+            <rect
+              x="170"
+              y="422"
+              width="180"
+              height="36"
+              rx="18"
+              fill="#ede9fe"
+              stroke="#7c3aed"
+              stroke-width="2"
+            />
+            <text
+              x="260"
+              y="444"
+              text-anchor="middle"
+              fill="#4c1d95"
+              font-size="12"
+              font-family="sans-serif"
+            >
+              Cuenta creada ✓
+            </text>
+            <line
+              x1="260"
+              y1="458"
+              x2="260"
+              y2="480"
+              stroke="#7c3aed"
+              stroke-width="2"
+              marker-end="url(#actArr)"
+            />
+
+            <!-- End -->
+            <circle
+              cx="260"
+              cy="495"
+              r="16"
+              fill="none"
+              stroke="#1e1b4b"
+              stroke-width="3"
+            />
+            <circle cx="260" cy="495" r="10" fill="#1e1b4b" />
+          </svg>
+        </div>
+      </section>
+
+      <!-- ======= MÓDULO 6 ======= -->
+      <section class="module" id="s6">
+        <div class="module-header">
+          <div class="mod-icon">🏗️</div>
+          <div>
+            <span class="mod-tag">Módulo 6</span>
+            <h2>Modelo de Dominio del Sistema</h2>
+          </div>
+        </div>
+
+        <p class="intro-text">
+          El modelo de dominio es una representación visual de las clases
+          conceptuales del mundo real que son relevantes para el sistema, junto
+          con sus atributos y relaciones.
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <h3>Elementos del Modelo de Dominio</h3>
+            <ul class="check-list">
+              <li>
+                <strong>Clases conceptuales:</strong> Entidades del mundo real
+                (Usuario, Producto, Pedido)
+              </li>
+              <li>
+                <strong>Atributos:</strong> Propiedades de las clases (nombre,
+                fecha, precio)
+              </li>
+              <li>
+                <strong>Asociaciones:</strong> Relaciones entre clases (un
+                Usuario realiza Pedidos)
+              </li>
+              <li>
+                <strong>Cardinalidad:</strong> Cantidad de instancias en la
+                relación (1..*, 0..1)
+              </li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Diferencia con Diagrama de Clases</h3>
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Modelo de Dominio</th>
+                  <th>Diagrama de Clases</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Análisis / Negocio</td>
+                  <td>Diseño / Implementación</td>
+                </tr>
+                <tr>
+                  <td>Sin métodos</td>
+                  <td>Con métodos y visibilidad</td>
+                </tr>
+                <tr>
+                  <td>Términos del dominio</td>
+                  <td>Términos técnicos</td>
+                </tr>
+                <tr>
+                  <td>Para el cliente</td>
+                  <td>Para el desarrollador</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3 class="sub-title">Cardinalidad – Guía de Notación</h3>
+        <div class="cardinality-grid">
+          <div class="card-card">
+            <code>1</code>
+            <p>Exactamente uno</p>
+          </div>
+          <div class="card-card">
+            <code>0..1</code>
+            <p>Cero o uno (opcional)</p>
+          </div>
+          <div class="card-card">
+            <code>1..*</code>
+            <p>Uno o muchos</p>
+          </div>
+          <div class="card-card">
+            <code>0..*</code>
+            <p>Cero o muchos</p>
+          </div>
+          <div class="card-card">
+            <code>*</code>
+            <p>Muchos (sin límite)</p>
+          </div>
+          <div class="card-card">
+            <code>2..5</code>
+            <p>Entre 2 y 5</p>
+          </div>
+        </div>
+
+        <h3 class="sub-title">
+          Ejemplo – Modelo de Dominio: Plataforma Educativa
+        </h3>
+        <div class="domain-diagram">
+          <svg
+            viewBox="0 0 640 380"
+            xmlns="http://www.w3.org/2000/svg"
+            class="full-diagram"
+          >
+            <defs>
+              <marker
+                id="dm"
+                markerWidth="10"
+                markerHeight="10"
+                refX="8"
+                refY="3"
+                orient="auto"
+              >
+                <path d="M0,0 L0,6 L9,3 z" fill="#6366f1" />
+              </marker>
+            </defs>
+
+            <!-- Usuario -->
+            <rect
+              x="20"
+              y="80"
+              width="140"
+              height="120"
+              rx="6"
+              fill="white"
+              stroke="#7c3aed"
+              stroke-width="2"
+            />
+            <rect x="20" y="80" width="140" height="30" rx="6" fill="#7c3aed" />
+            <text
+              x="90"
+              y="100"
+              text-anchor="middle"
+              fill="white"
+              font-size="13"
+              font-family="sans-serif"
+              font-weight="bold"
+            >
+              Usuario
+            </text>
+            <line
+              x1="20"
+              y1="110"
+              x2="160"
+              y2="110"
+              stroke="#7c3aed"
+              stroke-width="1"
+            />
+            <text
+              x="30"
+              y="128"
+              fill="#374151"
+              font-size="11"
+              font-family="sans-serif"
+            >
+              id: int
+            </text>
+            <text
+              x="30"
+              y="143"
+              fill="#374151"
+              font-size="11"
+              font-family="sans-serif"
+            >
+              nombre: String
+            </text>
+            <text
+              x="30"
+              y="158"
+              fill="#374151"
+              font-size="11"
+              font-family="sans-serif"
+            >
+              correo: String
+            </text>
+            <text
+              x="30"
+              y="173"
+              fill="#374151"
+              font-size="11"
+              font-family="sans-serif"
+            >
+              fechaNac: Date
+            </text>
+            <text
+              x="30"
+              y="188"
+              fill="#374151"
+              font-size="11"
+              font-family="sans-serif"
+            >
+              contraseña: String
+            </text>
+
+            <!-- Curso -->
+            <rect
+              x="250"
+              y="30"
+              width="140"
+              height="110"
+              rx="6"
+              fill="white"
+              stroke="#7c3aed"
+              stroke-width="2"
+            />
+            <rect
+              x="250"
+              y="30"
+              width="140"
+              height="30"
+              rx="6"
+              fill="#7c3aed"
+            />
+            <text
+              x="320"
+              y="50"
+              text-anchor="middle"
+              fill="white"
+              font-size="13"
+              font-family="sans-serif"
+              font-weight="bold"
+            >
+              Curso
+            </text>
+            <line
+              x1="250"
+              y1="60"
+              x2="390"
+              y2="60"
+              stroke="#7c3aed"
+              stroke-width="1"
+            />
+            <text
+              x="260"
+              y="78"
+              fill="#374151"
+              font-size="11"
+              font-family="sans-serif"
+            >
+              id: int
+            </text>
+            <text
+              x="260"
+              y="93"
+              fill="#374151"
+              font-size="11"
+              font-family="sans-serif"
+            >
+              titulo: String
+            </text>
+            <text
+              x="260"
+              y="108"
+              fill="#374151"
+              font-size="11"
+              font-family="sans-serif"
+            >
+              descripcion: String
+            </text>
+            <text
+              x="260"
+              y="123"
+              fill="#374151"
+              font-size="11"
+              font-family="sans-serif"
+            >
+              creditos: int
+            </text>
+
+            <!-- Inscripción -->
+            <rect
+              x="250"
+              y="210"
+              width="140"
+              height="90"
+              rx="6"
+              fill="white"
+              stroke="#6366f1"
+              stroke-width="2"
+            />
+            <rect
+              x="250"
+              y="210"
+              width="140"
+              height="30"
+              rx="6"
+              fill="#6366f1"
+            />
+            <text
+              x="320"
+              y="230"
+              text-anchor="middle"
+              fill="white"
+              font-size="13"
+              font-family="sans-serif"
+              font-weight="bold"
+            >
+              Inscripción
+            </text>
+            <line
+              x1="250"
+              y1="240"
+              x2="390"
+              y2="240"
+              stroke="#6366f1"
+              stroke-width="1"
+            />
+            <text
+              x="260"
+              y="258"
+              fill="#374151"
+              font-size="11"
+              font-family="sans-serif"
+            >
+              id: int
+            </text>
+            <text
+              x="260"
+              y="273"
+              fill="#374151"
+              font-size="11"
+              font-family="sans-serif"
+            >
+              fecha: Date
+            </text>
+            <text
+              x="260"
+              y="288"
+              fill="#374151"
+              font-size="11"
+              font-family="sans-serif"
+            >
+              estado: String
+            </text>
+
+            <!-- Docente -->
+            <rect
+              x="470"
+              y="80"
+              width="150"
+              height="120"
+              rx="6"
+              fill="white"
+              stroke="#7c3aed"
+              stroke-width="2"
+            />
+            <rect
+              x="470"
+              y="80"
+              width="150"
+              height="30"
+              rx="6"
+              fill="#7c3aed"
+            />
+            <text
+              x="545"
+              y="100"
+              text-anchor="middle"
+              fill="white"
+              font-size="13"
+              font-family="sans-serif"
+              font-weight="bold"
+            >
+              Docente
+            </text>
+            <line
+              x1="470"
+              y1="110"
+              x2="620"
+              y2="110"
+              stroke="#7c3aed"
+              stroke-width="1"
+            />
+            <text
+              x="480"
+              y="128"
+              fill="#374151"
+              font-size="11"
+              font-family="sans-serif"
+            >
+              id: int
+            </text>
+            <text
+              x="480"
+              y="143"
+              fill="#374151"
+              font-size="11"
+              font-family="sans-serif"
+            >
+              nombre: String
+            </text>
+            <text
+              x="480"
+              y="158"
+              fill="#374151"
+              font-size="11"
+              font-family="sans-serif"
+            >
+              especialidad: String
+            </text>
+            <text
+              x="480"
+              y="173"
+              fill="#374151"
+              font-size="11"
+              font-family="sans-serif"
+            >
+              titulo: String
+            </text>
+
+            <!-- Relations -->
+            <!-- Usuario -> Inscripción -->
+            <line
+              x1="160"
+              y1="165"
+              x2="250"
+              y2="255"
+              stroke="#6366f1"
+              stroke-width="2"
+              marker-end="url(#dm)"
+            />
+            <text
+              x="175"
+              y="220"
+              fill="#4338ca"
+              font-size="10"
+              font-family="sans-serif"
+            >
+              realiza
+            </text>
+            <text
+              x="153"
+              y="160"
+              fill="#4338ca"
+              font-size="10"
+              font-family="sans-serif"
+            >
+              1
+            </text>
+            <text
+              x="235"
+              y="250"
+              fill="#4338ca"
+              font-size="10"
+              font-family="sans-serif"
+            >
+              1..*
+            </text>
+
+            <!-- Inscripción -> Curso -->
+            <line
+              x1="320"
+              y1="210"
+              x2="320"
+              y2="140"
+              stroke="#6366f1"
+              stroke-width="2"
+              marker-end="url(#dm)"
+            />
+            <text
+              x="325"
+              y="180"
+              fill="#4338ca"
+              font-size="10"
+              font-family="sans-serif"
+            >
+              pertenece a
+            </text>
+            <text
+              x="328"
+              y="145"
+              fill="#4338ca"
+              font-size="10"
+              font-family="sans-serif"
+            >
+              1
+            </text>
+            <text
+              x="328"
+              y="208"
+              fill="#4338ca"
+              font-size="10"
+              font-family="sans-serif"
+            >
+              0..*
+            </text>
+
+            <!-- Docente -> Curso -->
+            <line
+              x1="470"
+              y1="100"
+              x2="390"
+              y2="80"
+              stroke="#6366f1"
+              stroke-width="2"
+              marker-end="url(#dm)"
+            />
+            <text
+              x="415"
+              y="83"
+              fill="#4338ca"
+              font-size="10"
+              font-family="sans-serif"
+            >
+              dicta
+            </text>
+            <text
+              x="463"
+              y="96"
+              fill="#4338ca"
+              font-size="10"
+              font-family="sans-serif"
+            >
+              1
+            </text>
+            <text
+              x="385"
+              y="76"
+              fill="#4338ca"
+              font-size="10"
+              font-family="sans-serif"
+            >
+              1..*
+            </text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- ======= MÓDULO 7 ======= -->
+      <section class="module" id="s7">
+        <div class="module-header">
+          <div class="mod-icon">📝</div>
+          <div>
+            <span class="mod-tag">Módulo 7</span>
+            <h2>Documentación del Análisis de Software</h2>
+          </div>
+        </div>
+
+        <p class="intro-text">
+          Un documento de análisis de software bien estructurado es la guía
+          oficial que describe el sistema desde la perspectiva del análisis,
+          integrando todos los diagramas y hallazgos del proceso.
+        </p>
+
+        <h3 class="sub-title">Estructura del Documento</h3>
+        <div class="doc-structure">
+          <div class="doc-section">
+            <div class="doc-num">01</div>
+            <div class="doc-body">
+              <h4>Portada e Índice</h4>
+              <p>
+                Título del proyecto, versión, fecha, autores, tabla de
+                contenidos con paginación.
+              </p>
+            </div>
+          </div>
+          <div class="doc-section">
+            <div class="doc-num">02</div>
+            <div class="doc-body">
+              <h4>Introducción</h4>
+              <p>
+                Propósito del documento, alcance del sistema, definiciones y
+                abreviaciones clave.
+              </p>
+            </div>
+          </div>
+          <div class="doc-section">
+            <div class="doc-num">03</div>
+            <div class="doc-body">
+              <h4>Descripción del Sistema</h4>
+              <p>
+                Contexto del negocio, objetivo general y específicos, usuarios
+                del sistema.
+              </p>
+            </div>
+          </div>
+          <div class="doc-section">
+            <div class="doc-num">04</div>
+            <div class="doc-body">
+              <h4>Requisitos del Software</h4>
+              <p>
+                Listado de requisitos funcionales y no funcionales, debidamente
+                numerados y priorizados.
+              </p>
+            </div>
+          </div>
+          <div class="doc-section">
+            <div class="doc-num">05</div>
+            <div class="doc-body">
+              <h4>Diagramas UML</h4>
+              <p>
+                Casos de uso, actividades, modelo de dominio. Cada diagrama con
+                su descripción narrativa.
+              </p>
+            </div>
+          </div>
+          <div class="doc-section">
+            <div class="doc-num">06</div>
+            <div class="doc-body">
+              <h4>Plantillas Extendidas</h4>
+              <p>
+                Tabla completa de cada caso de uso con flujos principal, alterno
+                y excepciones.
+              </p>
+            </div>
+          </div>
+          <div class="doc-section">
+            <div class="doc-num">07</div>
+            <div class="doc-body">
+              <h4>Anexos y Referencias</h4>
+              <p>
+                Evidencias del levantamiento de información, bibliografía y
+                glosario técnico.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sub-title">Normas de Presentación Técnica</h3>
+        <div class="norms-grid">
+          <div class="norm-card">
+            <span class="norm-icon">📏</span>
+            <h4>Formato</h4>
+            <ul>
+              <li>Fuente: Times New Roman 12pt o Arial 11pt</li>
+              <li>Márgenes: 2.5 cm todos los lados</li>
+              <li>Interlineado: 1.5</li>
+              <li>Numeración de páginas</li>
+            </ul>
+          </div>
+          <div class="norm-card">
+            <span class="norm-icon">🖼️</span>
+            <h4>Figuras y Tablas</h4>
+            <ul>
+              <li>Cada figura lleva título y número</li>
+              <li>Referenciarlas en el texto antes de aparecer</li>
+              <li>Resolución mínima 150 dpi</li>
+              <li>Pie de figura descriptivo</li>
+            </ul>
+          </div>
+          <div class="norm-card">
+            <span class="norm-icon">📖</span>
+            <h4>Redacción</h4>
+            <ul>
+              <li>Lenguaje técnico y formal</li>
+              <li>Voz activa preferida</li>
+              <li>Sin abreviaciones no definidas</li>
+              <li>Revisión ortográfica obligatoria</li>
+            </ul>
+          </div>
+          <div class="norm-card">
+            <span class="norm-icon">🔖</span>
+            <h4>Versionado</h4>
+            <ul>
+              <li>Control de versiones (v1.0, v1.1…)</li>
+              <li>Historial de cambios al inicio</li>
+              <li>Fecha y autor de cada versión</li>
+              <li>Aprobación documentada</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="completion-banner">
+          <div class="cb-icon">🎓</div>
+          <div>
+            <h3>¡Has completado el curso de UML I!</h3>
+            <p>
+              Ahora conoces los fundamentos del modelado UML, desde la
+              interpretación de requisitos hasta la documentación técnica
+              completa de un sistema de software.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- NAV BUTTONS -->
+      <div class="nav-buttons">
+        <button class="btn-nav" id="btnPrev" disabled>← Anterior</button>
+        <span class="nav-indicator" id="navIndicator">1 / 7</span>
+        <button class="btn-nav" id="btnNext">Siguiente →</button>
+      </div>
+    </main>
+
+    <!-- FLOATING BACK TO TOP -->
+    <button class="back-top" id="backTop" title="Volver arriba">↑</button>
+
+    <footer class="footer">
+      <p>
+        UML I – Guía Paso a Paso &nbsp;|&nbsp; Ingeniería de Software
+        &nbsp;|&nbsp; <span id="year"></span>
+      </p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
